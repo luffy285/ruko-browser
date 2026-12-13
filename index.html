@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10141d">
+    <meta name="description" content="A lightweight, remote-friendly web browser start page for TVs.">
+    <title>Ruko Browser</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%2327344a'/%3E%3Cpath d='M10 12h28M24 12v25M14 37h20' fill='none' stroke='%2382aaff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="toolbar" aria-label="Browser controls">
+        <button class="icon-button" id="back" type="button" aria-label="Go back" title="Back" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button class="icon-button" id="forward" type="button" aria-label="Go forward" title="Forward" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button class="icon-button" id="reload" type="button" aria-label="Reload page" title="Reload">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg>
+        </button>
+        <form class="address-form" id="address-form" role="search">
+          <label class="sr-only" for="address">Search or enter an address</label>
+          <svg class="address-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+          <input id="address" name="address" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="Search or enter a website">
+          <button class="go-button" type="submit">Go</button>
+        </form>
+        <button class="icon-button bookmark-button" id="bookmark" type="button" aria-label="Bookmark this page" title="Bookmark this page" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4z"/></svg>
+        </button>
+        <button class="icon-button" id="open-external" type="button" aria-label="Open page in a new tab" title="Open in a new tab" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9"/><path d="M17 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5"/></svg>
+        </button>
+      </header>
+
+      <section class="start-page" id="start-page" aria-labelledby="welcome-title">
+        <div class="welcome">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M10 12h28M24 12v25M14 37h20"/><circle cx="24" cy="12" r="3"/></svg>
+          </div>
+          <p class="eyebrow">YOUR TV, YOUR WEB</p>
+          <h1 id="welcome-title">What would you like to see?</h1>
+          <p class="welcome-copy">Enter a website or search the web. Use arrows and Enter to navigate; press Escape for this start page.</p>
+        </div>
+        <div class="quick-links" aria-label="Popular websites">
+          <a class="site-card" href="https://play.geforcenow.com/">
+            <span class="site-icon geforce" aria-hidden="true">N</span><span>GeForce NOW</span>
+          </a>
+          <button class="site-card" type="button" data-url="https://www.youtube.com">
+            <span class="site-icon youtube" aria-hidden="true">▶</span><span>YouTube</span>
+          </button>
+          <button class="site-card" type="button" data-url="https://www.wikipedia.org">
+            <span class="site-icon wiki" aria-hidden="true">W</span><span>Wikipedia</span>
+          </button>
+          <button class="site-card" type="button" data-url="https://www.google.com">
+            <span class="site-icon google" aria-hidden="true">G</span><span>Google</span>
+          </button>
+          <button class="site-card" type="button" data-url="https://www.duckduckgo.com">
+            <span class="site-icon duck" aria-hidden="true">D</span><span>DuckDuckGo</span>
+          </button>
+        </div>
+        <div class="saved-sections">
+          <section class="saved-section" aria-labelledby="bookmarks-title">
+            <div class="section-heading"><h2 id="bookmarks-title">Bookmarks</h2><span id="bookmark-count"></span></div>
+            <div class="saved-list" id="bookmarks-list"></div>
+          </section>
+          <section class="saved-section" aria-labelledby="recent-title">
+            <div class="section-heading"><h2 id="recent-title">Recently visited</h2><button class="text-button" id="clear-history" type="button" hidden>Clear</button></div>
+            <div class="saved-list" id="history-list"></div>
+          </section>
+        </div>
+        <p class="compatibility-note">Some websites don’t allow embedded viewing. If a page won’t load, use <span aria-hidden="true">↗</span> to open it in a new browser tab.</p>
+      </section>
+
+      <section class="page-view" id="page-view" aria-label="Web page" hidden>
+        <iframe id="web-page" title="Website" tabindex="0" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="page-error" id="page-error" role="status" hidden>
+          <div class="error-symbol" aria-hidden="true">↗</div>
+          <h1>This site can’t be shown here</h1>
+          <p>Some websites block embedded browsers. Open this page in a new tab to continue.</p>
+          <button class="primary-button" id="error-open" type="button">Open in a new tab</button>
+        </div>
+      </section>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
