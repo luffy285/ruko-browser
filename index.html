@@ -5,13 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10141d">
     <meta name="description" content="A lightweight, remote-friendly web browser start page for TVs.">
+    <!-- Ruko Browser — remote-friendly TV start page -->
     <title>Ruko Browser</title>
+    <link rel="preconnect" href="https://www.google.com" crossorigin>
+    <link rel="preconnect" href="https://duckduckgo.com">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%2327344a'/%3E%3Cpath d='M10 12h28M24 12v25M14 37h20' fill='none' stroke='%2382aaff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <main class="app">
       <header class="toolbar" aria-label="Browser controls">
+        <button class="icon-button" id="home" type="button" aria-label="Home" title="Home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>
+        </button>
         <button class="icon-button" id="back" type="button" aria-label="Go back" title="Back" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
         </button>
@@ -24,8 +30,9 @@
         <form class="address-form" id="address-form" role="search">
           <label class="sr-only" for="address">Search or enter an address</label>
           <svg class="address-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
-          <input id="address" name="address" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="Search or enter a website">
+          <input id="address" name="address" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search or enter a website" aria-controls="suggestions" aria-autocomplete="list">
           <button class="go-button" type="submit">Go</button>
+          <div class="suggestions" id="suggestions" role="listbox" aria-label="Search suggestions" hidden></div>
         </form>
         <button class="icon-button bookmark-button" id="bookmark" type="button" aria-label="Bookmark this page" title="Bookmark this page" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4z"/></svg>
@@ -75,6 +82,7 @@
       </section>
 
       <section class="page-view" id="page-view" aria-label="Web page" hidden>
+        <div class="loading-bar" id="loading-bar" aria-hidden="true"></div>
         <iframe id="web-page" title="Website" tabindex="0" referrerpolicy="no-referrer-when-downgrade"></iframe>
         <div class="page-error" id="page-error" role="status" hidden>
           <div class="error-symbol" aria-hidden="true">↗</div>
