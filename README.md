@@ -34,6 +34,10 @@ npx --yes brighterscript --root-dir . --out-file ./ruko-browser.zip --files mani
 
 This creates `ruko-browser.zip` in the project folder.
 
+> **Note:** a pre-built `ruko-browser.zip` is already included at the
+> repository root, so if you just want to sideload the channel you can skip
+> this step and go straight to Step 3.
+
 ### Step 3 — Install the package
 
 Pick one of these two methods (your computer must be on the same network as the TV).
@@ -75,10 +79,10 @@ JavaScript-driven sites (including GeForce NOW) are not supported.
 preview for a modern browser (e.g. a browser on a TV or tablet):
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 5173 --bind 127.0.0.1
 ```
 
-Open `http://localhost:8000`. The preview keeps URL/search navigation,
+Open `http://127.0.0.1:5173/`. The preview keeps URL/search navigation,
 bookmarks, recently visited pages, live search suggestions, and an embedded
 page view. It is tuned for TV viewing: large targets, strong focus rings for
 D-pad/arrow-key navigation, and a scaled-up layout on large screens.
