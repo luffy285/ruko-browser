@@ -30,6 +30,11 @@
         <form class="address-form" id="address-form" role="search">
           <label class="sr-only" for="address">Search or enter an address</label>
           <svg class="address-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+          <select id="search-engine" class="search-engine-select" aria-label="Search engine">
+            <option value="bing">Bing</option>
+            <option value="google">Google</option>
+            <option value="duckduckgo">DuckDuckGo</option>
+          </select>
           <input id="address" name="address" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search or enter a website" aria-controls="suggestions" aria-autocomplete="list">
           <button class="go-button" type="submit">Go</button>
           <div class="suggestions" id="suggestions" role="listbox" aria-label="Search suggestions" hidden></div>
@@ -45,7 +50,7 @@
       <section class="start-page" id="start-page" aria-labelledby="welcome-title">
         <div class="welcome">
           <div class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 48 48"><path d="M10 12h28M24 12v25M14 37h20"/><circle cx="24" cy="12" r="3"/></svg>
+            <img src="https://img.icons8.com/win10/1200/search--v2.jpg" alt="Ruko Browser" loading="eager" decoding="async">
           </div>
           <p class="eyebrow">YOUR TV, YOUR WEB</p>
           <h1 id="welcome-title">What would you like to see?</h1>

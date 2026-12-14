@@ -10,12 +10,32 @@
   const BOOKMARKS_KEY = "ruko-browser-bookmarks";
   const SESSION_KEY = "ruko-browser-session";
   const MAX_HISTORY = 20;
-  const SEARCH_URL = "https://duckduckgo.com/?q=";
-  const SUGGEST_URL = "https://duckduckgo.com/ac/?q=";
-  const FAVICON_URL = "https://www.google.com/s2/favicons?domain=";
+  const SEARCH_ENGINES = {
+    bing: {
+      label: "Bing",
+      search: "https://www.bing.com/search?q=",
+      suggest: "https://api.bing.com/osjson.aspx?query=",
+      titleHost: "www.bing.com",
+    },
+    google: {
+      label: "Google",
+      search: "https://www.google.com/search?q=",
+      suggest: "https://suggestqueries.google.com/complete/search?client=firefox&q=",
+      titleHost: "www.google.com",
+    },
+    duckduckgo: {
+      label: "DuckDuckGo",
+      search: "https://duckduckgo.com/?q=",
+      suggest: "https://duckduckgo.com/ac/?q=",
+      titleHost: "duckduckgo.com",
+    },
+  };
+  const SEARCH_ENGINE_KEY = "ruko-browser-search-engine";
+  const DEFAULT_ENGINE = "bing";
 
   const elements = {
     address: document.querySelector("#address"),
+    searchEngine: document.querySelector("#search-engine"),
     form: document.querySelector("#address-form"),
     startPage: document.querySelector("#start-page"),
     pageView: document.querySelector("#page-view"),
@@ -46,6 +66,8 @@
   let loadTimer;
   let suggestController;
   let navCache = [];
+  let searchEngine = readSearchEngine();
+  if (!SEARCH_ENGINES[searchEngine]) searchEngine = DEFAULT_ENGINE;
 
   function readStorage(key, fallback) {
     try {
@@ -82,12 +104,29 @@
     }
   }
 
+  function readSearchEngine() {
+    try {
+      const value = localStorage.getItem(SEARCH_ENGINE_KEY);
+      return typeof value === "string" && SEARCH_ENGINES[value] ? value : DEFAULT_ENGINE;
+    } catch {
+      return DEFAULT_ENGINE;
+    }
+  }
+
+  function writeSearchEngine(value) {
+    try {
+      localStorage.setItem(SEARCH_ENGINE_KEY, value);
+    } catch {
+      showToast("Couldn’t save search engine. Check this browser’s storage settings.");
+    }
+  }
+
   function normalizeInput(raw) {
     if (typeof raw !== "string") return null;
     const value = raw.trim();
     if (!value) return null;
     if (/\s/.test(value) || (!value.includes(".") && !/^(https?:\/\/|localhost\b)/i.test(value))) {
-      return `${SEARCH_URL}${encodeURIComponent(value)}`;
+      return `${SEARCH_ENGINES[searchEngine].search}${encodeURIComponent(value)}`;
     }
     const candidate = /^[a-z][a-z\d+.-]*:\/\//i.test(value) ? value : `https://${value}`;
     try {
@@ -102,7 +141,8 @@
   function titleFor(url) {
     try {
       const parsed = new URL(url);
-      if (parsed.hostname === "duckduckgo.com" && parsed.searchParams.has("q")) {
+      const engine = Object.values(SEARCH_ENGINES).find((e) => parsed.hostname === e.titleHost);
+      if (engine && parsed.searchParams.has("q")) {
         return parsed.searchParams.get("q") || "Web search";
       }
       return parsed.hostname.replace(/^www\./, "");
@@ -334,7 +374,7 @@
     if (!value || looksLikeUrl) { hideSuggestions(); return; }
     suggestController = new AbortController();
     try {
-      const res = await fetch(SUGGEST_URL + encodeURIComponent(value), {
+      const res = await fetch(SEARCH_ENGINES[searchEngine].suggest + encodeURIComponent(value), {
         signal: suggestController.signal,
       });
       if (!res.ok) throw new Error("bad");
@@ -506,6 +546,11 @@
   }
 
   renderSavedItems();
+  elements.searchEngine.value = searchEngine;
+  elements.searchEngine.addEventListener("change", (event) => {
+    searchEngine = event.target.value;
+    writeSearchEngine(searchEngine);
+  });
   if (!restoreSession()) {
     elements.address.focus();
   }
