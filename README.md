@@ -69,7 +69,7 @@ TV's channel list.
 This is a deliberately small text browser, not Chromium. It does not execute
 JavaScript or render CSS. Image and video playback depends on the Roku model
 supporting the source format; scripted players, DRM, WebRTC, POST forms, and
-JavaScript-driven sites (including GeForce NOW) are not supported.
+JavaScript-driven sites like Youtube and TikTok are not supported.
 
 ---
 
